@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1a1a1a;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 48px;
+  min-height: 100vh;
+}
+
+/* ── Boutons options ── */
+#opt-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+#opt-row button {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  background: #2a2a2a;
+  border: 1px solid #555;
+  color: #aaa;
+  transition: all .15s;
+}
+
+#opt-row button:hover {
+  background: #333;
+  color: #ccc;
+}
+
+#opt-row button.active {
+  background: #fdf0ef;
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
+/* ── Label titre ── */
+.top-label {
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: .05em;
+}
+
+/* ── Cadre extérieur ── */
+.frame-outer {
+  background: #1e1e1e;
+  border: 4px solid #444;
+  border-radius: 8px;
+  padding: 5px 5px 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,.6);
+}
+
+.panels {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.frame-bottom {
+  height: 18px;
+  background: #2a2a2a;
+  border-radius: 0 0 4px 4px;
+  margin-top: 4px;
+  position: relative;
+}
+
+.frame-bottom::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 8px;
+  background: #555;
+  border-radius: 4px;
+}
+
+/* ── Panneaux ── */
+.panel {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Proportions réelles : G=65×205 | C=93×195 | D=65×195 */
+.panel-g { width: 132px; height: 424px; }
+.panel-c { width: 190px; height: 403px; }
+.panel-d { width: 132px; height: 403px; }
+
+.panel-name {
+  font-size: 8px;
+  color: #bbb;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding-top: 6px;
+}
+
+.dim-tag {
+  font-size: 8px;
+  color: #bbb;
+  text-align: center;
+  padding-bottom: 5px;
+  letter-spacing: .04em;
+}
+
+/* ── Contenu panneau gauche ── */
+#left-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  width: 100%;
+}
+
+/* ── Contenu panneau centre ── */
+.center-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 12px 0;
+  text-align: center;
+  width: 100%;
+}
+
+.contact-block {
+  width: 100%;
+  background: #EAF4FC;
+  border: 1px solid #bcd9f0;
+  border-radius: 5px;
+  padding: 9px 11px;
+}
+
+.contact-block .c-row {
+  font-size: 10px;
+  color: #1A5FB4;
+  line-height: 2.1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.contact-block .c-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2B7DD4;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ── Contenu panneau droite ── */
+.right-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px 0;
+  width: 100%;
+}
+
+.presta-head {
+  font-size: 8px;
+  font-weight: 700;
+  color: #E8000D;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.presta-card {
+  background: #EAF4FC;
+  border: 1px solid #bcd9f0;
+  border-radius: 4px;
+  padding: 6px 7px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.presta-card .p-ico {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #d0e8f8;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.presta-card .p-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  color: #1A5FB4;
+  line-height: 1.3;
+}
+
+.presta-card .p-sub {
+  font-size: 8px;
+  color: #4DAAEE;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+/* ── Légende dimensions ── */
+.dims {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #aaa;
+  text-align: center;
+}
+
+.dim-box {
+  flex: 1;
+  padding: 5px;
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+.dim-box strong {
+  color: #ddd;
+  display: block;
+}
+
+/* ── Crédits ── */
+.credits {
+  margin-top: 18px;
+  font-size: 10px;
+  color: #555;
+  text-align: center;
+}
+
+.credits a {
+  color: #2B7DD4;
+  text-decoration: none;
+}
